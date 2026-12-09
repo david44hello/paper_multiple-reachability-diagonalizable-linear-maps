@@ -12,6 +12,11 @@ Given a linear map of $\mathbb{R}^d$ and semialgebraic source and target sets, t
 - `paper/Goel_multiple_reachability_diagonalizable_plane_rotations_v1.05.pdf`: the preprint (32 pages, 2 figures, 1 table).
 - `paper/Goel_multiple_reachability_diagonalizable_plane_rotations_v1.05.tex`: one LaTeX file that compiles to the PDF above.
 
+## Links
+
+- Zenodo (this version): https://doi.org/10.5281/zenodo.25021379
+- Companion paper, *The monadic theory of non-degenerate simple linear recurrence values is decidable for three dominant roots*: https://doi.org/10.5281/zenodo.25021288
+
 ## License
 
 All rights reserved.
