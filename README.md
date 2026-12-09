@@ -15,6 +15,7 @@ Given a linear map of $\mathbb{R}^d$ and semialgebraic source and target sets, t
 ## Links
 
 - Zenodo (this version): https://doi.org/10.5281/zenodo.25021379
+- Hexagon: https://hexagonmath.org/2612.00955
 - Companion paper, *The monadic theory of non-degenerate simple linear recurrence values is decidable for three dominant roots*: https://doi.org/10.5281/zenodo.25021288
 
 ## License
