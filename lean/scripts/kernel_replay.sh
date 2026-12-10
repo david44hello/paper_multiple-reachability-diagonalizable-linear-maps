@@ -288,7 +288,8 @@ is_parent_module() {   # true if some other module's name starts with "$1."
 }
 
 # (a) Replays the given modules' own declarations, one leanchecker process per module.  leanchecker selects
-# modules by NAME PREFIX, so a parent module (the root `MultipleReachability`) cannot be replayed alone; it must declare nothing.
+# modules by NAME PREFIX; a parent module that declares no constants (such as the root `MultipleReachability`)
+# is skipped once verified empty, while a parent module that declares constants is replayed with its subtree.
 leanchecker_replay() {
     local label=$1; shift
     local module log failed=() parents=0 replayed=0 total_seconds=0 peak_kb=0
@@ -299,13 +300,11 @@ leanchecker_replay() {
             if ! "${BIN[lean]}" -j1 --run "$HELPER_DIR/ListConstants.lean" "$(olean_of "$module")" > "$log" 2>&1; then
                 echo "  $module: could not inspect parent olean; see $log" >&2
                 failed+=("$module"); continue
-            elif [[ -s $log ]]; then
-                echo "  $module: parent has declarations or diagnostics; see $log" >&2
-                failed+=("$module"); continue
+            elif [[ ! -s $log ]]; then
+                parents=$((parents + 1))
+                echo "  $module: parent of other modules and declares no constants; nothing to replay"
+                continue
             fi
-            parents=$((parents + 1))
-            echo "  $module: parent of other modules and declares no constants; nothing to replay"
-            continue
         fi
         timed_run "$log" "$log" "${BIN[lake]}" env "${BIN[leanchecker]}" "$module"
         replayed=$((replayed + 1))

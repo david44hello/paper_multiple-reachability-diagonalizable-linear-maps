@@ -23,10 +23,10 @@ and for rotations in every dimension* (Dave Goel, December 9, 2026; Zenodo
    `EffectiveSubspace.lean` (statement only, unrefereed, proofs not public; restated rather than
    copied because the original archive carries no license). Enters only as an explicit `Prop`
    hypothesis of `MultipleReachability.subspace_step` and `MultipleReachability.theorem_3_1`.
-2. **Theorem 3.1 wording (`W3`):** `MultipleReachability.theorem_3_1` proves the *existence* of
+2. **Theorem 3.1 scope:** `MultipleReachability.theorem_3_1` proves the *existence* of
    a uniform height bound `B_unit(m, d, log |disc K|, Σ_S, H_a)`, monotone in its last three
    arguments, given `AlpogeSubspace`. Explicit computability (*"effective"*) is not formalized.
-3. **Proposition 7.2 wording (`W1`/`W2`):** `MultipleReachability.prop_7_2` and
+3. **Proposition 7.2 scope:** `MultipleReachability.prop_7_2` and
    `MultipleReachabilityRegistry.prop_7_2_real_spectrum_inf` prove the semialgebraic
    characterization step over `ℝ` (existence of a quantifier-free semialgebraic formula `Φ` over
    `ℝ`). Computability of `Φ` with coefficients in `ℝ_alg` and the Tarski–Seidenberg decision
