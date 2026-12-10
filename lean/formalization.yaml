@@ -156,8 +156,9 @@ fidelity:
     condition 1 <= s <= k - 1 is not needed and is omitted. In Part (2), the tensor products
     U_Q tensor Q(theta) and F_U tensor Q(theta) are realized concretely as the Q(theta)-spans of
     U_Q and F_U inside R^s and R^k, which is canonically isomorphic to the abstract tensor product
-    over Q because Q-linearly independent vectors in R^n remain Q(theta)-linearly independent
-    when theta is transcendental over Q (verified in MultipleReachability/Slope/RatLinAlg.lean).
+    over Q because Q-linearly independent vectors with rational coordinates in Q^n subset R^n
+    (as used for U_Q subset Q^s and F_U subset Q^k) remain Q(theta)-linearly independent via a
+    nonzero rational minor (verified in MultipleReachability/Slope/RatLinAlg.lean).
     (3) Proposition 7.2 (prop_7_2_real_spectrum_inf): Lean proves the semialgebraic
     characterization step over R (existence of a quantifier-free semialgebraic formula Phi with
     real coefficients defining {x in R^d : M^n x satisfies T infinitely often} for any real
