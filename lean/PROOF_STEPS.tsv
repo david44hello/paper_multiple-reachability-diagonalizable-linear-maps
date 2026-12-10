@@ -1,0 +1,30 @@
+paper_id	lean_declaration	proof_module	summary
+Section 2.3	MultipleReachability.hgt_eq	MultipleReachability/Heights.lean	normalizes Mathlib NumberField.Height.logHeight by [K : Q] for nonzero tuples
+Section 2.3	MultipleReachability.hgt_nonneg_smul	MultipleReachability/Heights.lean	h(x) >= 0 and projective scale invariance h(c x) = h(x) for c != 0
+Section 2.3	MultipleReachability.hgt_elementary	MultipleReachability/Heights.lean	h(alpha^-1) = h(alpha), h(alpha * beta) <= h(alpha) + h(beta), h(alpha + beta) <= h(alpha) + h(beta) + log 2, h(x) <= sum h(x_i)
+Eq. (1)	MultipleReachability.liouville	MultipleReachability/Heights.lean	archimedean term of logHeight_1 gives exp(-d h(alpha)) <= |alpha|_{w0} <= exp(d h(alpha))
+Lemma 2.2(a)	MultipleReachability.lemma_2_2_a	MultipleReachability/Heights.lean	Northcott finiteness on normalized tuples of bounded height via Mathlib finite_of_logHeight_le
+Lemma 2.2(b)	MultipleReachability.lemma_2_2_b	MultipleReachability/Heights.lean	for finite places with |alpha|_v != 1, log N(p_v) <= log^+ |alpha|_v + log^+ |alpha^-1|_v; sum over finite subsets <= 2 d h(alpha)
+Appendix A.1	MultipleReachability.subspace_step	MultipleReachability/SUnit/SubspaceStep.lean	applies AlpogeSubspace on linear forms L_i = X_i and L_m = -(1/a_m) sum a_i X_i with T = S to get height bound B_0 or bounded-height hyperplane
+Theorem 3.1	MultipleReachability.theorem_3_1	MultipleReachability/SUnit.lean	strong induction on m using subspace_step: either bounded height directly, or minimal vanishing subsum collapses to fewer terms with bounded new coefficients
+Lemma 5.1	MultipleReachability.lemma_5_1	MultipleReachability/Density.lean	compactness gives finite right-translate cover of any open set O; deep sup-norm ball inside polyhedron C via interior point of recession cone; floor rounding hits O
+Prop. 5.2 Step 7	MultipleReachability.clustering_level	MultipleReachability/Clustering.lean	pigeonhole across N+1 half-open threshold shells (tau_t, tau_{t-1}] for |D| = N
+Prop. 5.2 Step 7	MultipleReachability.clustering_span_ne_top	MultipleReachability/Clustering.lean	eta0-admissibility contradicts a spanning basis of D-rows all having |v . a| <= eta0 ||a||_inf
+Prop. 5.2 Step 7	MultipleReachability.clustering_gap	MultipleReachability/Clustering.lean	A-admissibility expresses every v in D cap W_near in a basis of near rows with l1-bound <= A/4; far rows exceed tau_{t-1}
+Prop. 5.2 Step 7	MultipleReachability.clustering_constants_exist	MultipleReachability/Clustering.lean	finite maximum over invertible k x k submatrices and linearly independent families from D yields admissible eta0 > 0 and A > 1
+Lemma 6.1(3)	MultipleReachability.exists_dual_ne_zero_intValued_of_not_dense	MultipleReachability/Kronecker.lean	Pontryagin/Kronecker criterion in finite-dimensional real normed space: closed subgroup splits into maximal vector subspace + discrete lattice
+Lemma 6.1(3)	MultipleReachability.kronecker	MultipleReachability/Kronecker.lean	specialization to subgroups of R^n: non-dense subgroup admits nonzero dual functional into Z
+Lemma 6.1(3)	MultipleReachability.closure_eq_of_forall_dual_intValued	MultipleReachability/Kronecker.lean	if G <= W and every functional integer-valued on G vanishes on W, then closure G = W
+Lemma 6.1	MultipleReachability.ratPoints_span_ratIncl	MultipleReachability/Slope/RatLinAlg.lean	rational points of the real span of a Q-subspace equal the Q-subspace; orthogonal complement preserves rationality and satisfies dim_Q W_Q + dim_Q U_Q = s
+Lemma 6.1	MultipleReachability.exists_poly_rep	MultipleReachability/Slope/PolyRep.lean	for full-row-rank V = A + theta B and y^T V in Z^k, Cramer/Q(theta)-solvability represents y in Q(theta)^s with polynomial numerator/denominator in theta
+Lemma 6.1	MultipleReachability.finrank_pencilImage_coeffSpan_le	MultipleReachability/Slope/Coeff.lean	transcendence of theta over Q compares polynomial coefficients in theta to bound dim_Q(F_{coeffSpan}) <= dim_Q(coeffSpan)
+Lemma 6.1	MultipleReachability.exists_int_extend	MultipleReachability/Slope/Saturation.lean	extends a primitive rational basis in a saturated Q-subspace to an integer lattice argument for fiber points
+Lemma 6.1(1)-(2)	MultipleReachability.slope_rationality_aux	MultipleReachability/Slope/Good.lean	maximizes good rational subspaces E <= U_Q to show U = span_R U_Q, W_R = span_R W_Q, and dim_Q W_Q + dim_Q U_Q = s
+Lemma 6.1(2)	MultipleReachability.slope_dimension_iso_aux	MultipleReachability/Slope/Good.lean	full-row-rank injectivity of z |-> z^T V plus finrank equality yields BijOn from U_Q tensor Q(theta) onto F_U tensor Q(theta)
+Lemma 6.1(3)	MultipleReachability.slope_fiber_density_aux	MultipleReachability/Slope/Fiber.lean	every dual functional integer-valued on V(K_U cap Z^k) lies in U = W_R^perp by saturation + dual lattice; closure_eq_of_forall_dual_intValued gives closure = W_R
+Lemma 6.1(4)	MultipleReachability.slope_W_component_aux	MultipleReachability/Slope/WComponent.lean	for y^T V = a + theta b, extracts the Q(theta)-polynomial representation and projects onto W_Q so y - r in U and w - r^T V in F_U + theta F_U
+Prop. 7.2	MultipleReachability.eventually_sign_sum_pow	MultipleReachability/RealSpectrum.lean	factors out dominant positive base rho_{j0}^n so remaining terms decay to 0 and sign stabilizes to sign(c_{j0})
+Prop. 7.2	MultipleReachability.visits_finite_or_cofinite	MultipleReachability/RealSpectrum.lean	structural induction over quantifier-free SemialgFormula builds limit formula limF whose truth matches eventual orbit membership
+Prop. 7.2	MultipleReachability.prop_7_2	MultipleReachability/RealSpectrum.lean	diagonalizes M = P diag(lam) P^-1, splits into even (2m+2) and odd (2m+1) positive-base suborbits, and pulls back limF via substF
+Prop. 7.3	MultipleReachability.homogeneous_eq_zero_of_vanishes_on_circle	MultipleReachability/Examples/Circle.lean	homogeneous polynomial vanishing on unit circle vanishes identically by radial homogeneity and density
+Prop. 7.3	MultipleReachability.dense_directions	MultipleReachability/Examples/Circle.lean	non-root-of-unity rotation powers along arithmetic progression L m + s_0 are dense in S^1

@@ -1,23 +1,60 @@
-# Multiple reachability is decidable for diagonalizable linear maps of the plane and for rotations in every dimension
+# Multiple reachability is decidable for diagonalizable linear maps of the plane and for rotations in every dimension — Lean 4 Formalization
 
 **Author:** Dave Goel  
-**Version:** v1.05 (December 9, 2026)
+**Paper version:** v1.05 (December 9, 2026)  
+**Paper DOI:** https://doi.org/10.5281/zenodo.25021378 (v1.05: https://doi.org/10.5281/zenodo.25021379)  
+**Hexagon:** https://hexagonmath.org/2612.00955
 
-## Abstract
+## Scope of the Lean 4 Formalization
 
-Given a linear map of $\mathbb{R}^d$ and semialgebraic source and target sets, the multiple reachability problem asks whether some point of the source visits the target at least $m$ times. Karimov, Kelmendi, Ouaknine and Worrell showed that it is undecidable in general, already in dimension $10$, and decidable in the plane when the target is a halfplane or the map is a rotation. Building on the effective Subspace theorem of Alpöge (2026), we prove that multiple reachability, even with an ordered list of targets, is decidable for every diagonalizable rational linear map of the plane, and in every dimension for diagonalizable maps whose nonzero eigenvalue moduli generate a group of rank at most one, such as all rotations, or of rank at most two when the spectrum is real. We also decide whether some point visits the target infinitely often, for the same planar maps and for diagonalizable unit-modulus and real-spectrum maps in every dimension.
+This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of two unconditional core
+mathematical engines from the paper, together with a 23-module companion proof library
+(`lean/MultipleReachability/`, 79 public theorems):
 
-## Contents
+1. **Lemma 6.1, Parts (1)–(4)** (`MultipleReachabilityRegistry.lemma_6_1_slope_structure`,
+   unconditional, Mathlib-only): transcendental-slope rationality of `U` and `W_ℝ` with
+   `dim_ℚ W_ℚ + dim_ℚ U_ℚ = s`, dimension and `ℚ(θ)`-span isomorphism `U_ℚ ⊗ ℚ(θ) ≃ F_U ⊗ ℚ(θ)`,
+   fiber density `closure(V(K_U ∩ ℤ^k)) = W_ℝ` via Pontryagin/Kronecker duality, and rationality
+   of the `W`-component (existence only; effective computability in (1) and (4) is not formalized).
+2. **Proposition 7.2, characterization step over `ℝ`**
+   (`MultipleReachabilityRegistry.prop_7_2_real_spectrum_inf`, unconditional, Mathlib-only):
+   for any real `d × d` matrix `M` diagonalizable over `ℝ` and any quantifier-free semialgebraic
+   formula `T` over `ℝ`, existence of a quantifier-free semialgebraic formula `Φ` over `ℝ`
+   characterizing `{x ∈ ℝ^d : M^n x ∈ T infinitely often}` (computability over `ℝ_alg` and the
+   Tarski–Seidenberg decision procedure are not formalized).
 
-- `paper/Goel_multiple_reachability_diagonalizable_plane_rotations_v1.05.pdf`: the preprint (32 pages, 2 figures, 1 table).
-- `paper/Goel_multiple_reachability_diagonalizable_plane_rotations_v1.05.tex`: one LaTeX file that compiles to the PDF above.
+The companion library `lean/MultipleReachability/` also proves unconditionally Lemma 5.1 (dense
+integer-point images of polyhedra in compact abelian groups), Kronecker's duality criterion in
+`ℝ^n`, the exponent clustering step of Propositions 5.2 and 6.2, Section 2.3 Weil height
+properties, Liouville's inequality, Lemma 2.2(a) finiteness (explicit enumeration and count not
+formalized) and Lemma 2.2(b) place-support bound, Proposition 7.3 Subcase 2(i) circle steps,
+Remark 7.4 angle-proximity bounds, Question 8.1's rational rotation witness, and Examples 3.5,
+5.3, and 6.3; and proves conditionally (`theorem_3_1`, existence of a monotone uniform `S`-unit
+height bound; explicit computability not formalized) given the explicit named `Prop` hypothesis
+`AlpogeSubspace` (a Mathlib-heights restatement of Alpöge 2026 `EffectiveSubspace.lean`, statement
+only, UNREFEREED; never a custom Lean postulate, never in the Comparator).
 
-## Links
+All 23 library modules in `lean/MultipleReachability/` and `lean/RegistrySolution.lean` build
+with zero `sorry`, zero custom Lean axioms, and zero `native_decide`, depending strictly on
+Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`lean/RegistryChallenge.lean` is statement-side Comparator scaffolding containing two deliberate
+`sorry` placeholders.
 
-- Zenodo (this version): https://doi.org/10.5281/zenodo.25021379
-- Hexagon: https://hexagonmath.org/2612.00955
-- Companion paper, *The monadic theory of non-degenerate simple linear recurrence values is decidable for three dominant roots*: https://doi.org/10.5281/zenodo.25021288
+**Not formalized in Lean:** Theorems 1.1–1.3 (all decidability theorems), Theorems 3.2 and 3.4,
+Lemmas 4.1–4.2, Propositions 5.2, 6.2, 7.1, and 7.3 (decidability), and every `"decidable"`,
+`"effectively computable"`, or `"explicitly enumerable"` claim in the paper.
+
+## What is in this repository
+
+- `lean/` — Lean 4.35.0 library (`MultipleReachability/`), standalone Palomar challenge and
+  solution (`RegistryChallenge.lean`, `RegistrySolution.lean`), `comparator.json`,
+  `formalization.yaml`, `PrintAxioms.lean`, claim maps (`CLAIM_MAP.tsv`, `PROOF_STEPS.tsv`),
+  audit files (`AUDIT.md`, `AUDIT_NOTES.md`), proof guide (`WHAT_TO_READ.md`), and verification
+  scripts (`scripts/`).
+- `.github/workflows/palomar-preflight.yml` — Palomar mechanical preflight workflow.
+- `LICENSE`, `NOTICE` — Apache License, Version 2.0.
 
 ## License
 
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0. See `LICENSE`
+and `NOTICE`.

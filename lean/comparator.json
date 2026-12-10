@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "MultipleReachabilityRegistry.lemma_6_1_slope_structure",
+    "MultipleReachabilityRegistry.prop_7_2_real_spectrum_inf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
