@@ -109,19 +109,28 @@ The following paper claims are **not formalized** in Lean (recorded honestly in 
 
 ## 4. Verification and Kernel Checking
 
-The release is verified with:
-1. `bash scripts/check.sh` — verifies `FROZEN_STATEMENTS_SHA256SUMS`, scans all `.lean` files for
-   forbidden constructs (`sorry` permitted only in `RegistryChallenge.lean`; zero `admit`,
-   `sorryAx`, `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `csimp`,
-   `debug.skipKernelTC`, `Lean.ofReduceBool`, `Lean.trustCompiler`), builds
-   `MultipleReachability`, `RegistryChallenge`, and `RegistrySolution`, and confirms `AUDIT.md`
-   matches Lean's `#print axioms` output for every mapped declaration in `CLAIM_MAP.tsv`.
-2. `lake env lean PrintAxioms.lean` — checks exact types and kernel dependencies of the two
-   compared targets.
-3. `bash scripts/kernel_replay.sh` — replays every `.olean` module through `leanchecker` and
-   verifies the full `leanexport` dump against six independent export checkers:
-   `leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import`,
-   `nanoda` (bundled `nanoda_bin` and standalone `nanoda 0.4.32`), `con-leche --verified`, and
-   `con-ron --verified`.
-4. `lake comparator --config=comparator.json` (standard, external `nanoda`, and `--paranoid`
-   modes, plus a negative control with a mutated definition).
+The release was verified cold on Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) at
+commit `a143de314a9fb5fa6e89f44e012fa69d9f979671` (tree `cf5f92b8e616ed2c004432cfd2f62a68c4c4369a`;
+all Lean sources, comparator inputs, claim maps, scripts, and build manifests carry over
+byte-identically to the final commit):
+
+1. `bash scripts/check.sh` — **PASS** (`FROZEN_STATEMENTS_SHA256SUMS` 10/10 OK; source hygiene scan
+   clean; `3,545` + `3,541` build jobs; `44` distinct mapped declarations across `22` mapped rows,
+   `25` unmapped; `AUDIT.md` matches; clean `git status`).
+2. `lake env lean PrintAxioms.lean` & full-library axiom scan — **PASS**: both Comparator targets
+   and all `81/81` public theorems (`79` library + `2` `RegistrySolution`) depend strictly on
+   `[propext, Classical.choice, Quot.sound]`.
+3. `bash scripts/kernel_replay.sh` + standalone `nanoda 0.4.32` — **PASS (7/7 kernels)**:
+   - `leanchecker` olean replay: `23` modules + `1` declaration-free root parent = `24` inventoried
+     (`267 s`, peak RSS `3.1 GB`).
+   - `leanexport`: `255/255` safe names covered (`missing=0`), `63,339` declaration records
+     (`475,719,931` bytes, SHA-256 `79df29311e63e7e5c592f9508fdaa71024e4613365fde799e3ea137fb3655a0a`).
+   - Accepted by all 6 export checkers (`leanchecker --from-export`,
+     `leanchecker-paranoid --from-export`, `lean4lean --import` `63,336` decls, bundled `nanoda`
+     `65,556` decls, `con-leche --verified` `63,339` decls, `con-ron --verified` `63,339` decls)
+     plus standalone `nanoda 0.4.32` (`65,556` declarations, `0` errors).
+4. Sandboxed `lake comparator --config=comparator.json` — **PASS (4/4 runs)**: standard mode
+   (`Lean default`), external `nanoda 0.4.32` mode, `--paranoid` mode (all 6 kernels: `Lean
+   paranoid`, `lean4lean` `29,848` decls, `nanoda`, `con-leche --verified` `29,851` decls,
+   `con-ron --verified` `29,851` decls, `Lean default`), plus a mutated-definition negative control
+   (`slopeMatrix` `+` changed to `-`) rejected with exit code `1`.
